@@ -35,11 +35,11 @@ jobs:
       - name: 检出本仓库
         uses: actions/checkout@v4
 
-      - name: 检出上游 opencode（锁定基线 6f0514052a / Branch_v2.4.1）
+      - name: 检出上游 opencode（锁定基线 d98c6c183c / Branch_v2.5.1）
         uses: actions/checkout@v4
         with:
           repository: anomalyco/opencode
-          ref: 6f0514052a3c859894ad01bb14cc14dda1e44b96
+          ref: d98c6c183c72d0f9aa66108721b2a27c04936df2
           path: upstream-opencode
           # 必须完整对象集：apply-patches 的 `rev-parse --short`（auto 长度）基线守卫
           # 依赖与本机一致的 abbrev 长度；shallow 对象集会缩短长度导致误杀。
@@ -65,7 +65,7 @@ jobs:
 
       - name: 引擎 AAR 预取（Central → OC_NODE_RUNTIME_AAR / OC_NODE_PTY_AAR，verify-runtime 门禁输入；限流退避重试）
         run: |
-          # Maven Central 对 hosted runner IP 偶发 429 限流（v2.4.1 首跑即命中，curl --retry 3 扛不住窗口期）：
+          # Maven Central 对 hosted runner IP 偶发 429 限流（v2.5.1 首跑即命中，curl --retry 3 扛不住窗口期）：
           # 双 CDN 交替 + 指数退避，最多 10 次；AAR 完整性由后续 verify-runtime 按 runtime.lock.json 校验。
           # node-pty 与 node-runtime 逐字同版本（runtime.lock.json pty 配对）；载荷④时尚未跑过 Gradle，
           # pty AAR 不在缓存中，同样预取并以 OC_NODE_PTY_AAR 显式指定。
@@ -162,7 +162,7 @@ jobs:
           name: OC Desktop Android ${{ github.ref_name }}
           body: >
             自动构建产物 · 引擎 node-runtime 26.13.0（arm64-v8a）·
-            上游 opencode v2.4.1（基线 6f0514052a）·
+            上游 opencode v2.5.1（基线 d98c6c183c）·
             校验请比对附件 .sha256。
           files: |
             dist/*.apk
