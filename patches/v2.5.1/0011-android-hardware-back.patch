@@ -21,12 +21,10 @@ index f9a06a0f13..e6993f3b81 100644
      clearAuthToken()
 diff --git a/packages/app/src/runtime/android/back.ts b/packages/app/src/runtime/android/back.ts
 new file mode 100644
-index 0000000000..991af32e6d
+index 0000000000..491b6499f2
 --- /dev/null
 +++ b/packages/app/src/runtime/android/back.ts
-@@ -0,0 +1,77 @@
-+// Android 硬件返回接线（v2.4.1 补丁 0011）。
-+//
+@@ -0,0 +1,75 @@
 +// 宿主在硬件返回时 evaluateJavascript("window.__ocAndroidBack()")。Web 侧按优先级消费：
 +//   1. 打开的移动抽屉/弹层（corvu）→ 关闭
 +//   2. 后注册者优先的命名处理器（设置退出 → 会话子视图回“会话”tab）
@@ -103,17 +101,17 @@ index 0000000000..991af32e6d
 +  w.__ocAndroidBack = dispatchAndroidBack
 +}
 diff --git a/packages/app/src/session/screen.tsx b/packages/app/src/session/screen.tsx
-index fa9b866dce..9919947eda 100644
+index fa9b866dce..b557c5026e 100644
 --- a/packages/app/src/session/screen.tsx
 +++ b/packages/app/src/session/screen.tsx
-@@ -24,6 +24,7 @@ import { SESSION_PANEL_WIDTH_MIN } from "@/session/session-panel-width"
- import { useLayout } from "@/shell/state/layout"
- import { SessionPanelFrame } from "@/session/session-frame"
- import { createWebLinks, PluginLinks } from "@/runtime/plugin/render"
-+import { registerAndroidBackHandler } from "@/runtime/android/back"
+@@ -27,6 +27,7 @@ import { createWebLinks, PluginLinks } from "@/runtime/plugin/render"
  import { createPanelSidebar, createRegion, MobilePanel } from "@/runtime/plugin/panels"
  import { createMobileViews, MobileViewTabs } from "@/runtime/plugin/mobile"
  import { usePluginAttachment } from "@/runtime/plugin/host-apis"
++import { registerAndroidBackHandler } from "@/runtime/android/back"
+ import { createMountedSession, type ScreenPrompt } from "@/runtime/plugin/mounted-session"
+ import { useUsageExceededDialogs } from "./usage-exceeded-dialogs"
+ import { SessionErrorFallback } from "./route-error"
 @@ -128,6 +129,15 @@ function SessionScreenContent(props: {
  
    const mobileView = attachment.mobile.current
@@ -131,18 +129,18 @@ index fa9b866dce..9919947eda 100644
  
    const timeline = createSessionTimelineInteraction(session, conversationVisible)
 diff --git a/packages/app/src/settings/shell.tsx b/packages/app/src/settings/shell.tsx
-index 455bbd534d..b946d144e6 100644
+index 850a380082..0e360ab421 100644
 --- a/packages/app/src/settings/shell.tsx
 +++ b/packages/app/src/settings/shell.tsx
-@@ -30,6 +30,7 @@ import { SettingsNavigation, SettingsPanel, type SettingsNavGroup } from "./navi
- import { SettingsProjectGeneral } from "./workspaces/project"
- import { ProjectSettingsExtensions } from "./workspaces/project-extensions"
+@@ -35,6 +35,7 @@ import { ProjectSettingsExtensions } from "./workspaces/project-extensions"
+ import { useSettings } from "./model"
+ import { createEnvSecretsEnabled } from "@/secrets/enabled"
  import { useSettingsSurface } from "./surface"
 +import { registerAndroidBackHandler } from "@/runtime/android/back"
  import { settingsViewRedirect } from "./route"
  import { pageIcons, pageLabels } from "./pages"
  import { PluginSettingsPages } from "@/runtime/plugin/settings-page-view"
-@@ -84,6 +85,32 @@ export function SettingsScreen() {
+@@ -93,6 +94,32 @@ export function SettingsScreen() {
      onCleanup(surface.search.attach(root!))
    })
    createEffect(() => surface.search.sync(surface.view()))

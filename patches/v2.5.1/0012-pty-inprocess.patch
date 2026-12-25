@@ -1,0 +1,42 @@
+diff --git a/packages/cli/vite.node.config.ts b/packages/cli/vite.node.config.ts
+index 1be8355f3a..0db005e015 100644
+--- a/packages/cli/vite.node.config.ts
++++ b/packages/cli/vite.node.config.ts
+@@ -115,7 +115,7 @@ const resolve = {
+       replacement: path.join(path.dirname(createRequire(import.meta.url).resolve("ws/package.json")), "wrapper.mjs"),
+     },
+   ],
+-  conditions: ["ohos", "node"],
++  conditions: ["android", "ohos", "node"],
+ }
+ 
+ const output = (entryFileNames: string, banner?: string) => ({
+@@ -292,7 +292,7 @@ export function mainConfig(input: NodeBuildInput): UserConfig {
+       FFF_LIBC: input.target.platform === "linux" ? JSON.stringify("gnu") : "undefined",
+       "process.env.WS_NO_BUFFER_UTIL": JSON.stringify("1"),
+     },
+-    ssr: { noExternal: true, resolve: { conditions: ["ohos", "node"] } },
++    ssr: { noExternal: true, resolve: { conditions: ["android", "ohos", "node"] } },
+     build: {
+       ssr: "src/node/index.ts",
+       target: process.env.OPENCODE_NODE_TARGET ?? "node26",
+diff --git a/packages/core/package.json b/packages/core/package.json
+index 9d87aa8df6..737cb7c87e 100644
+--- a/packages/core/package.json
++++ b/packages/core/package.json
+@@ -39,6 +39,7 @@
+     },
+     "#pty": {
+       "workerd": "./src/pty/pty.workerd.ts",
++      "android": "./src/pty/pty.android.ts",
+       "ohos": "./src/pty/pty.ohos.ts",
+       "bun": "./src/pty/pty.bun.ts",
+       "node": "./src/pty/pty.node.ts",
+@@ -50,6 +51,7 @@
+     },
+     "#persistent-pty-binary": {
+       "workerd": "./src/persistent-pty/binary.workerd.ts",
++      "android": "./src/persistent-pty/binary.node.ts",
+       "ohos": "./src/persistent-pty/binary.ohos.ts",
+       "bun": "./src/persistent-pty/binary.bun.ts",
+       "node": "./src/persistent-pty/binary.node.ts",
